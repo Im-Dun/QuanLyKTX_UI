@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Đăng ký phòng | Hệ thống quản lý KTX</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app-shell">
+		<aside class="sidebar">
+			<div class="brand">
+				<div class="brand-mark">KTX</div>
+				<div>
+					<h1>QuanLyKTX</h1>
+					<p>Admin Dashboard</p>
+				</div>
+			</div>
+
+			<nav>
+				<ul class="nav-menu">
+					<li><a href="dashboard.html"><span class="icon">▣</span>Dashboard</a></li>
+					<li><a href="rooms.html"><span class="icon">▤</span>Quản lý phòng</a></li>
+					<li><a class="active" href="register.html"><span class="icon">✎</span>Đăng ký phòng</a></li>
+					<li><a href="invoice.html"><span class="icon">◫</span>Hóa đơn</a></li>
+				</ul>
+			</nav>
+
+			<div class="sidebar-footer">
+				<strong>Quy trình đăng ký</strong>
+				<p style="margin-top:8px; color: rgba(255,255,255,0.72);">Thiết kế form gọn gàng, đủ trường thông tin cơ bản.</p>
+			</div>
+		</aside>
+
+		<div class="content">
+			<header class="topbar">
+				<div class="topbar-left">
+					<button class="btn btn-light menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+					<div class="page-title">
+						<h1>Đăng ký phòng ký túc xá</h1>
+						<p>Lựa chọn phòng phù hợp và hoàn tất đăng ký trong vài bước</p>
+					</div>
+				</div>
+
+				<div class="topbar-right">
+					<div class="room-summary-badge">
+						<span class="room-summary-value">4</span>
+						<div>
+							<strong>Phòng còn trống</strong>
+							<small>Có thể đăng ký ngay</small>
+						</div>
+					</div>
+					<div class="profile">
+						<div class="avatar">SV</div>
+						<div>
+							<strong>Sinh viên</strong>
+							<small>Đăng ký phòng</small>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<section class="register-hero">
+				<div class="hero-panel">
+					<p class="chip chip-success">Student Dashboard</p>
+					<h2>Chọn phòng phù hợp, xem giá rõ ràng và đăng ký nhanh.</h2>
+					<p>Danh sách phòng được trình bày dưới dạng card để sinh viên dễ so sánh mã phòng, sức chứa, trạng thái và giá phòng trước khi gửi đăng ký.</p>
+
+					<div class="register-highlights">
+						<div>
+							<strong>4</strong>
+							<span>Phòng khả dụng</span>
+						</div>
+						<div>
+							<strong>1.5M</strong>
+							<span>Giá từ</span>
+						</div>
+						<div>
+							<strong>Responsive</strong>
+							<span>Cho mobile</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="room-catalog-section">
+				<div class="section-title" style="margin-bottom: 16px;">
+					<h2>Danh sách phòng</h2>
+					<p>Chọn nhanh bằng nút đăng ký trên từng card phòng.</p>
+				</div>
+
+				<div class="room-catalog">
+					<article class="room-card" data-room="P101 - Phòng Nam 1">
+						<div class="room-card-top">
+							<div>
+								<span class="room-code">P101</span>
+								<h3>Phòng Nam 1</h3>
+							</div>
+							<span class="status status-free">Available</span>
+						</div>
+						<div class="room-meta-grid">
+							<div><span>Sức chứa</span><strong>8 sinh viên</strong></div>
+							<div><span>Giá phòng</span><strong>1.500.000 VNĐ</strong></div>
+						</div>
+						<p class="room-note">Phù hợp sinh viên nam, gần khu học tập và có không gian sinh hoạt rộng.</p>
+						<button class="btn btn-primary choose-room-btn" type="button" data-room-code="P101">Chọn phòng</button>
+					</article>
+
+					<article class="room-card" data-room="P102 - Phòng Nữ 1">
+						<div class="room-card-top">
+							<div>
+								<span class="room-code">P102</span>
+								<h3>Phòng Nữ 1</h3>
+							</div>
+							<span class="status status-full">Full</span>
+						</div>
+						<div class="room-meta-grid">
+							<div><span>Sức chứa</span><strong>8 sinh viên</strong></div>
+							<div><span>Giá phòng</span><strong>1.500.000 VNĐ</strong></div>
+						</div>
+						<p class="room-note">Phòng nữ đã kín chỗ, hiển thị để tham khảo khu vực và mức giá.</p>
+						<button class="btn btn-ghost choose-room-btn" type="button" data-room-code="P102" disabled>Full</button>
+					</article>
+
+					<article class="room-card" data-room="P203 - Phòng Nam 2">
+						<div class="room-card-top">
+							<div>
+								<span class="room-code">P203</span>
+								<h3>Phòng Nam 2</h3>
+							</div>
+							<span class="status status-pending">Nearly full</span>
+						</div>
+						<div class="room-meta-grid">
+							<div><span>Sức chứa</span><strong>6 sinh viên</strong></div>
+							<div><span>Giá phòng</span><strong>1.650.000 VNĐ</strong></div>
+						</div>
+						<p class="room-note">Phòng còn ít chỗ trống, phù hợp sinh viên muốn đăng ký ngay.</p>
+						<button class="btn btn-primary choose-room-btn" type="button" data-room-code="P203">Chọn phòng</button>
+					</article>
+
+					<article class="room-card" data-room="P209 - Phòng Bảo trì">
+						<div class="room-card-top">
+							<div>
+								<span class="room-code">P209</span>
+								<h3>Phòng Bảo trì</h3>
+							</div>
+							<span class="status status-draft">Maintenance</span>
+						</div>
+						<div class="room-meta-grid">
+							<div><span>Sức chứa</span><strong>8 sinh viên</strong></div>
+							<div><span>Giá phòng</span><strong>1.500.000 VNĐ</strong></div>
+						</div>
+						<p class="room-note">Đang bảo trì, chưa thể đăng ký. Phòng sẽ mở lại sau khi xác nhận.</p>
+						<button class="btn btn-ghost choose-room-btn" type="button" data-room-code="P209" disabled>Unavailable</button>
+					</article>
+				</div>
+			</section>
+
+			<section class="register-form-section">
+				<article class="form-card">
+					<div class="form-header">
+						<div>
+							<h3>Form đăng ký</h3>
+							<p>Điền thông tin sinh viên và xác nhận phòng đã chọn</p>
+						</div>
+						<span class="chip chip-warning">Register</span>
+					</div>
+
+					<form id="registerForm">
+						<div class="form-grid">
+							<div class="field">
+								<label for="studentName">Họ tên</label>
+								<input id="studentName" type="text" placeholder="Nguyễn Văn An" required>
+							</div>
+							<div class="field">
+								<label for="studentId">Mã sinh viên</label>
+								<input id="studentId" type="text" placeholder="SV00125" required>
+							</div>
+							<div class="field">
+								<label for="phone">Số điện thoại</label>
+								<input id="phone" type="tel" placeholder="0901234567" required>
+							</div>
+							<div class="field">
+								<label for="selectedRoom">Phòng đã chọn</label>
+								<input id="selectedRoom" type="text" placeholder="Chọn phòng từ danh sách bên trên" readonly required>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button class="btn btn-ghost" type="reset">Làm mới</button>
+							<button class="btn btn-primary" type="submit">Đăng ký ngay</button>
+						</div>
+					</form>
+				</article>
+			</section>
+		</div>
+	</div>
+
+	<div class="modal-backdrop" id="successBackdrop" hidden></div>
+	<div class="modal" id="successModal" aria-hidden="true" hidden>
+		<div class="modal-card success-modal-card">
+			<div class="success-icon">✓</div>
+			<h3>Đăng ký phòng thành công</h3>
+			<p id="successMessage">Sinh viên đã được ghi nhận đăng ký phòng.</p>
+			<div class="modal-actions" style="justify-content:center; margin-top: 18px;">
+				<button class="btn btn-primary" id="closeSuccessBtn" type="button">Đóng</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

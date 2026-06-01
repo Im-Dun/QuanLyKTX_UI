@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dashboard | Hệ thống quản lý KTX</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app-shell">
+		<aside class="sidebar">
+			<div class="brand">
+				<div class="brand-mark">KTX</div>
+				<div>
+					<h1>QuanLyKTX</h1>
+					<p>Admin Dashboard</p>
+				</div>
+			</div>
+
+			<nav>
+				<ul class="nav-menu">
+					<li><a class="active" href="dashboard.html"><span class="icon">▣</span>Dashboard</a></li>
+					<li><a href="rooms.html"><span class="icon">▤</span>Quản lý phòng</a></li>
+					<li><a href="register.html"><span class="icon">✎</span>Đăng ký phòng</a></li>
+					<li><a href="invoice.html"><span class="icon">◫</span>Hóa đơn</a></li>
+				</ul>
+			</nav>
+
+			<div class="sidebar-footer">
+				<strong>Học phần: Công nghệ phần mềm</strong>
+				<p class="muted" style="margin-top:8px; color: rgba(255,255,255,0.72);">Giao diện mô phỏng quy trình quản trị ký túc xá.</p>
+			</div>
+		</aside>
+
+		<div class="content">
+			<header class="topbar">
+				<div class="topbar-left">
+					<button class="btn btn-light menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+					<div class="page-title">
+						<h1>Dashboard tổng quan</h1>
+						<p>Thống kê vận hành, phòng ở, sinh viên và hóa đơn</p>
+					</div>
+				</div>
+
+				<div class="topbar-right">
+					<div class="search-box">
+						<span class="icon">⌕</span>
+						<input type="search" placeholder="Tìm kiếm nhanh...">
+					</div>
+					<div class="profile">
+						<div class="avatar">A</div>
+						<div>
+							<strong>Admin KTX</strong>
+							<small>Quản trị viên</small>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<section class="stats-grid">
+				<article class="stat-card">
+					<div class="stat-top">
+						<div>
+							<p>Tổng số phòng</p>
+							<strong>120</strong>
+						</div>
+						<div class="stat-icon">▦</div>
+					</div>
+					<div>
+						<div class="mini-chart"><span style="width:82%"></span></div>
+						<p style="margin-top:10px;">Mức sử dụng 82%</p>
+					</div>
+				</article>
+
+				<article class="stat-card">
+					<div class="stat-top">
+						<div>
+							<p>Phòng còn trống</p>
+							<strong>35</strong>
+						</div>
+						<div class="stat-icon">◌</div>
+					</div>
+					<div>
+						<div class="mini-chart"><span style="width:48%"></span></div>
+						<p style="margin-top:10px;">Cần ưu tiên phân bổ thêm</p>
+					</div>
+				</article>
+
+				<article class="stat-card">
+					<div class="stat-top">
+						<div>
+							<p>Sinh viên nội trú</p>
+							<strong>320</strong>
+						</div>
+						<div class="stat-icon">◉</div>
+					</div>
+					<div>
+						<div class="mini-chart"><span style="width:74%"></span></div>
+						<p style="margin-top:10px;">+18 sinh viên trong tháng</p>
+					</div>
+				</article>
+
+				<article class="stat-card">
+					<div class="stat-top">
+						<div>
+							<p>Hóa đơn chưa thanh toán</p>
+							<strong>18</strong>
+						</div>
+						<div class="stat-icon">◷</div>
+					</div>
+					<div>
+						<div class="mini-chart"><span style="width:26%"></span></div>
+						<p style="margin-top:10px;">Cần theo dõi trong tuần</p>
+					</div>
+				</article>
+			</section>
+
+			<section class="grid-two">
+				<article class="panel">
+					<div class="panel-header">
+						<div>
+							<h3>Hoạt động gần đây</h3>
+							<p>Các nghiệp vụ vừa được cập nhật trên hệ thống</p>
+						</div>
+						<button class="btn btn-ghost" type="button">Xem tất cả</button>
+					</div>
+
+					<ul class="timeline">
+						<li>
+							<div class="timeline-dot">✓</div>
+							<div>
+								<strong>Đăng ký phòng mới</strong>
+								<p>Nguyễn Văn A đã được xếp vào phòng P101.</p>
+								<small>09:20 hôm nay</small>
+							</div>
+						</li>
+						<li>
+							<div class="timeline-dot">⌁</div>
+							<div>
+								<strong>Hóa đơn tháng này</strong>
+								<p>Đã phát hành 32 hóa đơn cho sinh viên nội trú.</p>
+								<small>08:15 hôm nay</small>
+							</div>
+						</li>
+						<li>
+							<div class="timeline-dot">⚑</div>
+							<div>
+								<strong>Bảo trì phòng</strong>
+								<p>Phòng P209 được ghi nhận trạng thái bảo trì.</p>
+								<small>Hôm qua</small>
+							</div>
+						</li>
+					</ul>
+				</article>
+
+				<article class="panel">
+					<div class="panel-header">
+						<div>
+							<h3>Biểu đồ giả lập</h3>
+							<p>Xu hướng phòng ở và thanh toán trong 5 tháng gần đây</p>
+						</div>
+					</div>
+
+					<div class="mock-chart">
+						<div class="mock-chart-legend">
+							<span><i class="dot dot-blue"></i>Phòng còn trống</span>
+							<span><i class="dot dot-gray"></i>Hóa đơn đã thu</span>
+						</div>
+
+						<div class="mock-chart-bars">
+							<div class="mock-bar-group">
+								<span class="mock-bar-label">Th1</span>
+								<div class="mock-bar-track">
+									<div class="mock-bar mock-bar-light" style="height: 48%"></div>
+									<div class="mock-bar mock-bar-dark" style="height: 68%"></div>
+								</div>
+							</div>
+							<div class="mock-bar-group">
+								<span class="mock-bar-label">Th2</span>
+								<div class="mock-bar-track">
+									<div class="mock-bar mock-bar-light" style="height: 55%"></div>
+									<div class="mock-bar mock-bar-dark" style="height: 72%"></div>
+								</div>
+							</div>
+							<div class="mock-bar-group">
+								<span class="mock-bar-label">Th3</span>
+								<div class="mock-bar-track">
+									<div class="mock-bar mock-bar-light" style="height: 62%"></div>
+									<div class="mock-bar mock-bar-dark" style="height: 78%"></div>
+								</div>
+							</div>
+							<div class="mock-bar-group">
+								<span class="mock-bar-label">Th4</span>
+								<div class="mock-bar-track">
+									<div class="mock-bar mock-bar-light" style="height: 70%"></div>
+									<div class="mock-bar mock-bar-dark" style="height: 84%"></div>
+								</div>
+							</div>
+							<div class="mock-bar-group">
+								<span class="mock-bar-label">Th5</span>
+								<div class="mock-bar-track">
+									<div class="mock-bar mock-bar-light" style="height: 76%"></div>
+									<div class="mock-bar mock-bar-dark" style="height: 90%"></div>
+								</div>
+							</div>
+						</div>
+
+						<div class="chart-summary">
+							<div>
+								<strong>96%</strong>
+								<p>Phòng đang hoạt động ổn định</p>
+							</div>
+							<div>
+								<strong>12</strong>
+								<p>Hóa đơn sắp đến hạn</p>
+							</div>
+						</div>
+					</div>
+				</article>
+			</section>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hóa đơn | Hệ thống quản lý KTX</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app-shell">
+		<aside class="sidebar">
+			<div class="brand">
+				<div class="brand-mark">KTX</div>
+				<div>
+					<h1>QuanLyKTX</h1>
+					<p>Admin Dashboard</p>
+				</div>
+			</div>
+
+			<nav>
+				<ul class="nav-menu">
+					<li><a href="dashboard.html"><span class="icon">▣</span>Dashboard</a></li>
+					<li><a href="rooms.html"><span class="icon">▤</span>Quản lý phòng</a></li>
+					<li><a href="register.html"><span class="icon">✎</span>Đăng ký phòng</a></li>
+					<li><a class="active" href="invoice.html"><span class="icon">◫</span>Hóa đơn</a></li>
+				</ul>
+			</nav>
+
+			<div class="sidebar-footer">
+				<strong>Thanh toán & đối soát</strong>
+				<p style="margin-top:8px; color: rgba(255,255,255,0.72);">Theo dõi trạng thái hóa đơn theo tháng.</p>
+			</div>
+		</aside>
+
+		<div class="content">
+			<header class="topbar">
+				<div class="topbar-left">
+					<button class="btn btn-light menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+					<div class="page-title">
+						<h1>Quản lý hóa đơn</h1>
+						<p>Tạo lập, đối soát và theo dõi công nợ ký túc xá</p>
+					</div>
+				</div>
+
+				<div class="topbar-right">
+					<div class="invoice-controls">
+						<div class="search-box invoice-search">
+							<span class="icon">⌕</span>
+							<input id="invoiceSearch" type="search" placeholder="Tìm mã hóa đơn, sinh viên...">
+						</div>
+						<select id="invoiceStatusFilter" class="filter-select">
+							<option value="all">Tất cả trạng thái</option>
+							<option value="paid">Paid</option>
+							<option value="pending">Unpaid</option>
+							<option value="overdue">Overdue</option>
+						</select>
+					</div>
+					<div class="profile">
+						<div class="avatar">I</div>
+						<div>
+							<strong>Invoice Desk</strong>
+							<small>Thu phí</small>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<section class="stats-grid" style="margin-bottom: 18px;">
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Tổng hóa đơn</p><strong>138</strong></div><div class="stat-icon">◫</div></div>
+					<p>Đã phát hành trong kỳ hiện tại.</p>
+				</article>
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Đã thanh toán</p><strong>120</strong></div><div class="stat-icon">✓</div></div>
+					<p>Tỷ lệ thu phí đạt mức tốt.</p>
+				</article>
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Chưa thanh toán</p><strong>18</strong></div><div class="stat-icon">!</div></div>
+					<p>Đang theo dõi và nhắc hạn.</p>
+				</article>
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Doanh thu tháng</p><strong>214M</strong></div><div class="stat-icon">₫</div></div>
+					<p>Giá trị minh họa cho báo cáo.</p>
+				</article>
+			</section>
+
+			<section class="table-card">
+				<div class="table-header">
+					<div>
+						<h3>Bảng hóa đơn</h3>
+						<p>Danh sách hóa đơn dạng table hiện đại, có tìm kiếm và lọc trạng thái</p>
+					</div>
+					<div class="toolbar" style="gap:10px; flex-wrap:wrap;">
+						<button class="btn btn-ghost" type="button">Xuất PDF</button>
+						<button class="btn btn-primary" id="createInvoiceBtn" type="button">Tạo hóa đơn</button>
+					</div>
+				</div>
+
+				<div class="table-wrap">
+					<table id="invoiceTable">
+						<thead>
+							<tr>
+								<th>Mã hóa đơn</th>
+								<th>Sinh viên</th>
+								<th>Phòng</th>
+								<th>Số tiền</th>
+								<th>Trạng thái</th>
+								<th>Thao tác</th>
+							</tr>
+						</thead>
+						<tbody id="invoiceTableBody">
+							<tr data-search="HD001 Nguyễn Văn A P101 paid" data-status="paid">
+								<td>HD001</td>
+								<td>Nguyễn Văn A</td>
+								<td>P101</td>
+								<td>1.500.000 VNĐ</td>
+								<td><span class="status status-paid">Paid</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+							<tr data-search="HD002 Trần Thị B P102 pending" data-status="pending">
+								<td>HD002</td>
+								<td>Trần Thị B</td>
+								<td>P102</td>
+								<td>1.500.000 VNĐ</td>
+								<td><span class="status status-pending">Unpaid</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+							<tr data-search="HD003 Lê Minh C P203 overdue" data-status="overdue">
+								<td>HD003</td>
+								<td>Lê Minh C</td>
+								<td>P203</td>
+								<td>1.650.000 VNĐ</td>
+								<td><span class="status status-overdue">Overdue</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+							<tr data-search="HD004 Phạm Thị D P101 paid" data-status="paid">
+								<td>HD004</td>
+								<td>Phạm Thị D</td>
+								<td>P101</td>
+								<td>1.500.000 VNĐ</td>
+								<td><span class="status status-paid">Paid</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="empty-state invoice-empty" id="invoiceEmptyState" hidden>
+					<p><strong>Không có hóa đơn phù hợp.</strong></p>
+					<p style="margin-top:8px;">Thay đổi bộ lọc hoặc tạo hóa đơn mới để hiển thị dữ liệu.</p>
+				</div>
+			</section>
+		</div>
+	</div>
+
+	<div class="modal-backdrop" id="invoiceBackdrop" hidden></div>
+	<div class="modal" id="invoiceModal" aria-hidden="true" hidden>
+		<div class="modal-card">
+			<div class="modal-header">
+				<div>
+					<h3>Tạo hóa đơn mới</h3>
+					<p>Nhập thông tin để phát hành hóa đơn cho sinh viên</p>
+				</div>
+				<button class="icon-btn" id="closeInvoiceModalBtn" type="button" aria-label="Đóng">×</button>
+			</div>
+
+			<form id="invoiceForm" class="modal-form">
+				<div class="form-grid">
+					<div class="field">
+						<label for="invoiceCode">Mã hóa đơn</label>
+						<input id="invoiceCode" type="text" placeholder="HD005" required>
+					</div>
+					<div class="field">
+						<label for="invoiceStudent">Sinh viên</label>
+						<input id="invoiceStudent" type="text" placeholder="Nguyễn Văn E" required>
+					</div>
+					<div class="field">
+						<label for="invoiceRoom">Phòng</label>
+						<input id="invoiceRoom" type="text" placeholder="P301" required>
+					</div>
+					<div class="field">
+						<label for="invoiceAmount">Số tiền</label>
+						<input id="invoiceAmount" type="text" placeholder="1.500.000 VNĐ" required>
+					</div>
+					<div class="field" style="grid-column: 1 / -1;">
+						<label for="invoiceStatus">Trạng thái thanh toán</label>
+						<select id="invoiceStatus" required>
+							<option value="paid">Paid</option>
+							<option value="pending">Unpaid</option>
+							<option value="overdue">Overdue</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="modal-actions">
+					<button class="btn btn-ghost" id="cancelInvoiceModalBtn" type="button">Hủy</button>
+					<button class="btn btn-primary" type="submit">Tạo hóa đơn</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

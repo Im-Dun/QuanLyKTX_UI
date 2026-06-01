@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Quản lý phòng | Hệ thống quản lý KTX</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app-shell">
+		<aside class="sidebar">
+			<div class="brand">
+				<div class="brand-mark">KTX</div>
+				<div>
+					<h1>QuanLyKTX</h1>
+					<p>Admin Dashboard</p>
+				</div>
+			</div>
+
+			<nav>
+				<ul class="nav-menu">
+					<li><a href="dashboard.html"><span class="icon">▣</span>Dashboard</a></li>
+					<li><a class="active" href="rooms.html"><span class="icon">▤</span>Quản lý phòng</a></li>
+					<li><a href="register.html"><span class="icon">✎</span>Đăng ký phòng</a></li>
+					<li><a href="invoice.html"><span class="icon">◫</span>Hóa đơn</a></li>
+				</ul>
+			</nav>
+
+			<div class="sidebar-footer">
+				<strong>Phân loại phòng</strong>
+				<p style="margin-top:8px; color: rgba(255,255,255,0.72);">Theo dõi sức chứa, trạng thái và ghi chú bảo trì.</p>
+			</div>
+		</aside>
+
+		<div class="content">
+			<header class="topbar">
+				<div class="topbar-left">
+					<button class="btn btn-light menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+					<div class="page-title">
+						<h1>Quản lý phòng</h1>
+						<p>Tạo mới, cập nhật và theo dõi tình trạng phòng KTX</p>
+					</div>
+				</div>
+
+				<div class="topbar-right">
+					<div class="search-box room-search">
+						<span class="icon">⌕</span>
+						<input id="roomSearch" type="search" placeholder="Tìm theo mã phòng, tên phòng...">
+					</div>
+					<div class="profile">
+						<div class="avatar">R</div>
+						<div>
+							<strong>Room Admin</strong>
+							<small>Quản lý phòng</small>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<section class="page-actions">
+				<div class="section-title">
+					<p class="chip chip-success">Rooms</p>
+					<h2>Danh sách phòng</h2>
+					<p>Dữ liệu mẫu dùng cho báo cáo và trình bày đồ án.</p>
+				</div>
+				<button class="btn btn-primary" id="addRoomBtn" type="button">+ Thêm phòng</button>
+			</section>
+
+			<section class="stats-grid" style="margin-bottom: 18px;">
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Phòng đang dùng</p><strong>85</strong></div><div class="stat-icon">▦</div></div>
+					<p>Ổn định và đang có sinh viên nội trú.</p>
+				</article>
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Phòng còn trống</p><strong>35</strong></div><div class="stat-icon">◌</div></div>
+					<p>Phòng sẵn sàng tiếp nhận đăng ký.</p>
+				</article>
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Đang bảo trì</p><strong>6</strong></div><div class="stat-icon">⚠</div></div>
+					<p>Cập nhật kế hoạch sửa chữa định kỳ.</p>
+				</article>
+				<article class="stat-card">
+					<div class="stat-top"><div><p>Tổng sức chứa</p><strong>640</strong></div><div class="stat-icon">◫</div></div>
+					<p>Quy mô chỗ ở của toàn khu ký túc xá.</p>
+				</article>
+			</section>
+
+			<section class="table-card">
+				<div class="table-header">
+					<div>
+						<h3>Bảng phòng hiện có</h3>
+						<p>Table hiện đại, hỗ trợ nhìn nhanh trạng thái từng phòng</p>
+					</div>
+					<div style="display:flex; gap:10px; flex-wrap:wrap;">
+						<button class="btn btn-ghost" type="button">Xuất danh sách</button>
+						<button class="btn btn-primary" id="quickAddBtn" type="button">Thêm phòng mới</button>
+					</div>
+				</div>
+
+				<div class="table-wrap">
+					<table id="roomsTable">
+						<thead>
+							<tr>
+								<th>Mã phòng</th>
+								<th>Tên phòng</th>
+								<th>Khu</th>
+								<th>Sức chứa</th>
+								<th>Đang ở</th>
+								<th>Trạng thái</th>
+								<th>Thao tác</th>
+							</tr>
+						</thead>
+						<tbody id="roomsTableBody">
+							<tr data-room="P101 Phòng Nam 1 A1">
+								<td>P101</td>
+								<td>Phòng Nam 1</td>
+								<td>A1</td>
+								<td>8</td>
+								<td>6</td>
+								<td><span class="status status-free">Available</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+							<tr data-room="P102 Phòng Nữ 1 A1">
+								<td>P102</td>
+								<td>Phòng Nữ 1</td>
+								<td>A1</td>
+								<td>8</td>
+								<td>8</td>
+								<td><span class="status status-full">Full</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+							<tr data-room="P203 Phòng Nam 2 B2">
+								<td>P203</td>
+								<td>Phòng Nam 2</td>
+								<td>B2</td>
+								<td>6</td>
+								<td>5</td>
+								<td><span class="status status-pending">Nearly full</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+							<tr data-room="P209 Phòng Bảo trì C1">
+								<td>P209</td>
+								<td>Phòng Bảo trì</td>
+								<td>C1</td>
+								<td>8</td>
+								<td>0</td>
+								<td><span class="status status-draft">Maintenance</span></td>
+								<td>
+									<div class="row-actions">
+										<button class="action-btn action-edit" type="button">Sửa</button>
+										<button class="action-btn action-delete" type="button">Xóa</button>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="empty-state room-empty" id="roomEmptyState" hidden>
+					<p><strong>Không tìm thấy phòng phù hợp.</strong></p>
+					<p style="margin-top:8px;">Thử đổi từ khóa tìm kiếm hoặc tạo phòng mới bằng nút Thêm phòng.</p>
+				</div>
+			</section>
+		</div>
+	</div>
+
+	<div class="modal-backdrop" id="roomModalBackdrop" hidden></div>
+	<div class="modal" id="roomModal" aria-hidden="true" hidden>
+		<div class="modal-card">
+			<div class="modal-header">
+				<div>
+					<h3>Thêm phòng mới</h3>
+					<p>Nhập thông tin để thêm phòng vào danh sách</p>
+				</div>
+				<button class="icon-btn" id="closeRoomModalBtn" type="button" aria-label="Đóng">×</button>
+			</div>
+
+			<form id="roomForm" class="modal-form">
+				<div class="form-grid">
+					<div class="field">
+						<label for="roomCode">Mã phòng</label>
+						<input id="roomCode" type="text" placeholder="P301" required>
+					</div>
+					<div class="field">
+						<label for="roomName">Tên phòng</label>
+						<input id="roomName" type="text" placeholder="Phòng Nam 3" required>
+					</div>
+					<div class="field">
+						<label for="roomArea">Khu</label>
+						<input id="roomArea" type="text" placeholder="B3" required>
+					</div>
+					<div class="field">
+						<label for="roomCapacity">Sức chứa</label>
+						<input id="roomCapacity" type="number" min="1" placeholder="8" required>
+					</div>
+					<div class="field">
+						<label for="roomCurrent">Đang ở</label>
+						<input id="roomCurrent" type="number" min="0" placeholder="0" required>
+					</div>
+					<div class="field">
+						<label for="roomStatus">Trạng thái</label>
+						<select id="roomStatus" required>
+							<option value="status-free">Available</option>
+							<option value="status-full">Full</option>
+							<option value="status-pending">Nearly full</option>
+							<option value="status-draft">Maintenance</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="modal-actions">
+					<button class="btn btn-ghost" id="cancelRoomModalBtn" type="button">Hủy</button>
+					<button class="btn btn-primary" type="submit">Lưu phòng</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

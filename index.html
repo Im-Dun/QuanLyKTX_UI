@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Đăng nhập | Hệ thống quản lý KTX</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+	<main class="login-card">
+		<section class="login-visual">
+			<div>
+				<div class="login-brandline">
+					<div class="brand-mark" style="width: 40px; height: 40px; box-shadow: none;">KTX</div>
+					<div>
+						<div class="login-kicker">QuanLyKTX</div>
+						<div style="font-size: 0.92rem; opacity: 0.88;">Software Engineering Project</div>
+					</div>
+				</div>
+
+				<h1>Quản lý ký túc xá.</h1>
+				<p>Giao diện được thiết kế theo phong cách dashboard admin, phù hợp đồ án Công nghệ phần mềm và dễ mở rộng về sau.</p>
+			</div>
+
+			<p class="login-note"><span class="icon">◉</span>Giao diện mẫu dùng cho hệ thống quản lý ký túc xá.</p>
+		</section>
+
+		<section class="login-form">
+			<div class="section-title">
+				<p class="chip chip-success">Login</p>
+				<h2 class="login-card-title">Đăng nhập hệ thống</h2>
+				<p>Nhập thông tin tài khoản để truy cập dashboard quản trị.</p>
+			</div>
+
+			<form class="login-stack" id="loginForm">
+				<div class="login-field">
+					<label for="username">Tên đăng nhập</label>
+					<div class="login-input-wrap">
+						<span class="icon">⌕</span>
+						<input class="login-input" id="username" type="text" placeholder="admin@ktx.edu.vn" style="padding-left: 42px;">
+					</div>
+				</div>
+
+				<div class="login-field">
+					<label for="password">Mật khẩu</label>
+					<div class="login-input-wrap">
+						<span class="icon">◌</span>
+						<input class="login-input" id="password" type="password" placeholder="••••••••" style="padding-left: 42px;">
+					</div>
+				</div>
+
+				<div class="login-meta">
+					<label class="chip chip-warning"><input type="checkbox" checked style="margin-right:8px; accent-color:#2563eb;">Ghi nhớ đăng nhập</label>
+					<a class="muted" href="#">Quên mật khẩu?</a>
+				</div>
+
+				<button class="btn btn-primary" type="submit">Đăng nhập</button>
+
+				<div class="login-help">
+					<p class="muted">Tài khoản mẫu: admin</p>
+					<p class="muted">Mật khẩu mẫu: 123456</p>
+				</div>
+			</form>
+		</section>
+	</main>
+	<script src="script.js"></script>
+</body>
+</html>
